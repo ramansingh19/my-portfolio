@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PORTFOILIO</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://kit.fontawesome.com/2aa78daf38.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div id="header">
+      <div class="container">
+        <nav>
+          <img
+            src="images/ChatGPT Image Jul 31, 2025, 03_03_18 PM.png"
+            class="logo"
+          />
+          <ul id="sidemenu">
+            <li><a href="#header">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <i class="fa-solid fa-circle-xmark" onclick="closemenu()"></i>
+          </ul>
+          <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+        </nav>
+        <div class="header-text">
+          <p>Web Developer</p>
+          <h1>
+            Hi , I'm <span>Raman kumar</span><br />
+            from India
+          </h1>
+        </div>
+      </div>
+    </div>
+    <!--
+  ----------------about------------ -->
+    <div id="about">
+      <div class="container">
+        <div class="row">
+          <div class="about-col-1">
+            <img src="images/IMG_5221.jpg" alt="" />
+          </div>
+          <div class="about-col-2">
+            <h1 class="sub-title">About Me</h1>
+            <p>
+              I'm Raman Kumar, a Web Developer skilled in HTML, CSS, JavaScript,
+              and Java. I create responsive, user-friendly interfaces and build
+              robust backend systems. With a strong focus on clean code,
+              performance, and continuous learning, I aim to develop real-world
+              solutions that enhance user experience and business efficiency.
+            </p>
+
+            <div class="tab-title">
+              <p class="tab-links active-link" onclick="opentab('Skills')">
+                Skills
+              </p>
+              <p class="tab-links" onclick="opentab('Experience')">
+                Experience
+              </p>
+              <p class="tab-links" onclick="opentab('Education')">Education</p>
+            </div>
+            <div class="tab-content active-tab" id="Skills">
+              <ul>
+                <li>
+                  <span>Web Developer</span><br />Designing Web/App interfaces
+                </li>
+                <li>
+                  <span>Javascript</span><br />Dynamic/interactive Websites
+                </li>
+                <li><span>JAVA</span><br /></li>
+              </ul>
+            </div>
+            <div class="tab-content" id="Experience">
+              <ul>
+                <li>
+                  <span>Junior Devleoper</span><br />trainee at Devsync
+                  Solutions
+                </li>
+              </ul>
+            </div>
+            <div class="tab-content" id="Education">
+              <ul>
+                <li>
+                  <span>2021</span><br />12th from st. joseph senior school, muzaffarpur Bihar.
+                </li>
+                <li>
+                  <span>2019</span><br />10th from oxford senior secondary school, muzaffarpur Bihar.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ----------Services------ -->
+
+    <div id="services">
+      <div class="container">
+        <h1 class="sub-title">My Services</h1>
+        <div class="services-list">
+          <div>
+            <i class="fa-solid fa-code"></i>
+            <h2>Web Design</h2>
+            <p>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+              Cupiditate illo quia sunt dolor esse suscipit delectus velit
+              aspernatur facilis unde vel eveniet assumenda, necessitatibus
+              voluptates accusamus impedit saepe sapiente perferendis?
+            </p>
+            <a href="#">learn more</a>
+          </div>
+          <div>
+            <i class="fa-solid fa-utensils"></i>
+            <h2>Resturant Website</h2>
+            <p>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+              Cupiditate illo quia sunt dolor esse suscipit delectus velit
+              aspernatur facilis unde vel eveniet assumenda, necessitatibus
+              voluptates accusamus impedit saepe sapiente perferendis?
+            </p>
+            <a href="#">learn more</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- -----------portfolio----------- -->
+
+    <div id="portfolio">
+      <div class="container">
+        <h1 class="sub-title">My Work</h1>
+        <div class="work-list">
+          <div class="work">
+            <img src="images/work-1.png" alt="" />
+            <div class="layer">
+              <h3>Social Media App</h3>
+              <p>
+                A social media app allows users to connect, share content, chat, and interact through posts, likes, comments, and stories—fostering community and communication in a digital space.
+              </p>
+              <a href=""><i class="fa-solid fa-link"></i></a>
+            </div>
+          </div>
+          <div class="work">
+            <img src="images/work-2.png" alt="" />
+            <div class="layer">
+              <h3>Spotify Clone</h3>
+              <p>
+                A Spotify clone is a music streaming web or mobile app that allows users to browse, play, and manage songs or playlists online, mimicking Spotify’s interface and core features.
+              </p>
+              <a href=""><i class="fa-solid fa-link"></i></a>
+            </div>
+          </div>
+          <div class="work">
+            <img src="images/work-3.png" alt="" />
+            <div class="layer">
+              <h3>Online shopping app</h3>
+              <p>
+                Online shopping apps let users browse, search, and purchase products digitally, offering features like product filters, secure payments, order tracking, and personalized recommendations for a seamless shopping experience.
+              </p>
+              <a href=""><i class="fa-solid fa-link"></i></a>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="btn">See more</a>
+      </div>
+    </div>
+
+<!-- -------------contact-info-------------- -->
+<div id="contact">
+  <div class="container">
+    <div class="row">
+      <div class="contact-left">
+        <h1 class="sub-title">Conatct Me</h1>
+        <p><i class="fa-solid fa-paper-plane"></i>raman.kumar01191@gmail.com</p>
+        <p><i class="fa-solid fa-mobile"></i>7856846471</p>
+        <div class="social-icons">
+
+          <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook facebook"></i></a>
+
+          <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram insta"></i></i></a>
+
+          <a href="https://x.com/"><i class="fa-brands fa-square-x-twitter x"></i></a>
+
+          <a href="https://www.linkedin.com/"><i class="fa-brands fa-linkedin linkedin"></i></a>
+
+        </div>
+        <a href="Raman Kumar.pdf" download  class ="btn btn2">Download CV</a>
+      </div>
+      
+      <div class="contact-right">
+
+          <form name="submit-to-google-sheet">
+            <input type="text" name="Name" placeholder="Your Name " required>
+            <input type="email" name="Email" placeholder="Your Email" required>
+            <textarea name="message" rows="6" placeholder="Your Message"></textarea>
+            <button type="submit" class="btn btn2">Submit</button>
+          </form>
+          <span id="msg"></span>
+      </div>
+
+    </div>
+  </div>
+
+<div class="copyright">
+  <p>&copy; 2025 Raman Kumar.<i class="fa-solid fa-heart"></i> All rights reserved.</p>
+</div>
+
+
+
+</div>
+
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbyCxCSDU-gXVK6j2xMny_0PbPZz2bQOMr9cilk_ZVvYY5o4kExgtelaBLZ_I-pnEEuF/exec'
+  const form = document.forms['submit-to-google-sheet']
+  const msg = document.getElementById("msg")
+
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        msg.innerHTML = "Message sent successfully"
+        setTimeout(function() {
+          msg.innerHTML = " "
+        },5000)
+        form.reset()
+      })
+      .catch(error => console.error('Error!', error.message))
+  })
+</script>
+
+    <script src="app.js"></script>
+  </body>
+</html>
