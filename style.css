@@ -4,13 +4,93 @@
   box-sizing: border-box;
 }
 
-html {
+:root {
+  /* Dark theme colors */
+  --bg-primary: #080808;
+  --bg-secondary: #262626;
+  --bg-tertiary: #363636;
+  --text-primary: #e4e4e4;
+  --text-secondary: #ababab;
+  --accent-color: #ff004f;
+  --accent-hover: #a91745d8;
+  --border-color: #404040;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] {
+  /* Light theme colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #e8e8e8;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --accent-color: #ff004f;
+  --accent-hover: #d1003f;
+  --border-color: #dddddd;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+html,body {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #080808;
-  color: #fff;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+
+  /* color: #e4e4e4;
+  background: #1a1a1a; */
+
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+  z-index: 9999;
+  transition: width 0.1s ease;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: var(--bg-secondary);
+  border: 2px solid var(--accent-color);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+.theme-toggle i {
+  font-size: 20px;
+  color: var(--accent-color);
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover i {
+  transform: rotate(180deg);
 }
 
 #header {
@@ -19,6 +99,22 @@ body {
   background-image: url(WhatsApp\ Image\ 2025-07-28\ at\ 16.48.58_395a4fd5.jpg);
   background-position: center;
   background-size: cover;
+  position: relative;
+  overflow: hidden;
+}
+
+#particles-js {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+#header .container {
+  position: relative;
+  z-index: 2;
 }
 
 .container {
@@ -65,7 +161,7 @@ nav ul li a:hover::after {
 }
 
 .header-text {
-  margin-top: 20%;
+  margin-top: 25%;
   font-size: 30px;
 }
 
@@ -80,14 +176,39 @@ nav ul li a:hover::after {
   margin-top: 20px;
 }
 
+.header-text i{
+  margin-right: 15px;
+  color: #ccbabaaa;
+}
+
+
+
 .header-text h1 span {
   color: #a93131;
   font-family: Georgia, "Times New Roman", Times, serif;
 }
 
+/* Typing Effect */
+#typing-text {
+  border-right: 3px solid var(--accent-color);
+  white-space: nowrap;
+  overflow: hidden;
+  animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: var(--accent-color); }
+}
+
 #about {
   padding: 80px 0;
-  color: #ababab;
+  color: var(--text-secondary);
 }
 
 .row {
@@ -115,7 +236,7 @@ nav ul li a:hover::after {
 }
 
 .sub-title {
-  color: #ababab;
+  color: var(--text-secondary);
   font-size: 50px;
   font-weight: bolder;
   font-family: Georgia, "Times New Roman", Times, serif;
@@ -149,7 +270,7 @@ nav ul li a:hover::after {
   content: " ";
   width: 0;
   height: 3px;
-  background: #c16683;
+  background: var(--accent-color);
   position: absolute;
   left: 0;
   bottom: -8px;
@@ -166,7 +287,7 @@ nav ul li a:hover::after {
 }
 
 .tab-content ul li span {
-  color: #b54769;
+  color: var(--accent-color);
   font-size: 20px;
 }
 
@@ -176,6 +297,68 @@ nav ul li a:hover::after {
 
 .tab-content.active-tab {
   display: block;
+}
+
+/* Skills Progress Bars */
+.skills-container {
+  margin-top: 20px;
+}
+
+.skill-item {
+  margin-bottom: 25px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.skill-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.skill-percentage {
+  font-size: 16px;
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.skill-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+  border-radius: 10px;
+  width: 0;
+  transition: width 2s ease-in-out;
+  position: relative;
+}
+
+.skill-progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
 /* --------------services------------ */
@@ -191,7 +374,7 @@ nav ul li a:hover::after {
 }
 
 .services-list div {
-  background: #363636;
+  background: var(--bg-tertiary);
   padding: 40px;
   font-size: 13px;
   font-weight: 300;
@@ -202,12 +385,14 @@ nav ul li a:hover::after {
 .services-list div i {
   font-size: 50px;
   margin-bottom: 30px;
+  transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .services-list div h2 {
   font-size: 30px;
   font-weight: 600;
   margin-bottom: 15px;
+  transition: color 0.3s ease;
 }
 
 .services-list div a {
@@ -216,11 +401,28 @@ nav ul li a:hover::after {
   font-size: 12px;
   margin-top: 20px;
   display: inline-block;
+  transition: color 0.3s ease, font-weight 0.3s ease;
 }
 
 .services-list div:hover {
-  background: #a91745d8;
+  background: var(--accent-hover);
   transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(242, 37, 1, 0.462);
+  border: 2px solid var(--accent-color);
+}
+
+.services-list div:hover i {
+  color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+.services-list div:hover h2 {
+  color:rgb(193, 215, 236);
+}
+
+.services-list div:hover a {
+  color: var(--accent-color);
+  font-weight: 600;
 }
 
 /* ---------------portfolio--------- */
@@ -228,6 +430,8 @@ nav ul li a:hover::after {
 #portfolio {
   padding: 50px 0;
 }
+
+
 
 .work-list {
   display: grid;
@@ -297,7 +501,7 @@ nav ul li a:hover::after {
   display: block;
   margin: 50px auto;
   width: fit-content;
-  border: 1px solid #ff004f;
+  border: 1px solid var(--accent-color);
   padding: 14px 50px;
   border-radius: 6px;
   text-decoration: none;
@@ -306,13 +510,14 @@ nav ul li a:hover::after {
 }
 
 .btn:hover {
-  background: #ff004f;
+  background: var(--accent-color);
 }
 /* 
 --------------contact---------------- */
-contact-left {
+.contact-left {
   flex-basis: 35%;
 }
+
 
 .contact-right{
   flex-basis: 60%;
@@ -324,7 +529,7 @@ contact-left {
 }
 
 .contact-left p i{
-  color: #ff004f;
+  color: var(--accent-color);
   margin-right: 15px;
   font-size: 25px;
 }
@@ -338,7 +543,7 @@ contact-left {
   text-decoration: none;
   font-size: 30px;
   margin-right: 15px;
-  color: #ababab;
+  color: var(--text-secondary);
   display: inline-block;
   transition: transform 0.5s ease-in-out;
 
@@ -368,27 +573,80 @@ a .linkedin:hover {
 
 .btn.btn2 {
   display: inline-block;
-  background-color: #ff004f;
+  background-color: var(--accent-color);
 }
 
 .contact-right form{
   width: 100%;
 }
 
-form input , form textarea{
-  width: 100%;
-  border: 0;
-  outline: none;
-  background: #262626;
-  padding: 15px;
-  margin: 15px 0;
-  color: #fff;
-  font-size: 18px;
-  border-radius: 6px;
-
+/* Enhanced Contact Form */
+.form-group {
+  position: relative;
+  margin-bottom: 20px;
 }
 
-form btn2{
+form input, form textarea, form select {
+  width: 100%;
+  border: 2px solid transparent;
+  outline: none;
+  background: var(--bg-secondary);
+  padding: 15px;
+  color: var(--text-primary);
+  font-size: 18px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+form input:focus, form textarea:focus, form select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(255, 0, 79, 0.1);
+}
+
+form select {
+  cursor: pointer;
+}
+
+.error-message {
+  color: #ff4444;
+  font-size: 14px;
+  margin-top: 5px;
+  display: block;
+  min-height: 20px;
+}
+
+.message-feedback {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.message-feedback.success {
+  background: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+  border: 1px solid #4caf50;
+}
+
+.message-feedback.error {
+  background: rgba(244, 67, 54, 0.1);
+  color: #f44336;
+  border: 1px solid #f44336;
+}
+
+.btn-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-loading i {
+  font-size: 16px;
+}
+
+form .btn2{
   padding: 14px 60px;
   font-size: 18px;
   margin-top: 20px;
@@ -399,13 +657,13 @@ form btn2{
   width: 100%;
   text-align: center;
   padding: 25px 0;
-  background: #262626;
+  background: var(--bg-secondary);
   font-weight: 500;
   margin-top: 20px;
 }
 
 .copyright i{
-  color: #ff004f;
+  color: var(--accent-color);
 }
 /* 
 ------------------ phone ---------- */
@@ -474,6 +732,18 @@ nav .fa-solid{
   }
   .copyright{
     font-size: 14px;
+  }
+  
+  /* Mobile adjustments for new features */
+  .theme-toggle {
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+  }
+  
+  .theme-toggle i {
+    font-size: 18px;
   }
 
 

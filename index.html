@@ -5,13 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PORTFOILIO</title>
     <link rel="stylesheet" href="style.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script
       src="https://kit.fontawesome.com/2aa78daf38.js"
       crossorigin="anonymous"
     ></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
   </head>
   <body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+    
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle" onclick="toggleTheme()">
+      <i class="fa-solid fa-moon"></i>
+    </div>
+    
     <div id="header">
+      <div id="particles-js"></div>
       <div class="container">
         <nav>
           <img
@@ -20,7 +31,7 @@
           />
           <ul id="sidemenu">
             <li><a href="#header">Home</a></li>
-            <li><a href="#about">About</a></li>
+            <li><a href="#about" onclick="closemenu()">About</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -28,13 +39,15 @@
           </ul>
           <i class="fa-solid fa-bars" onclick="openmenu()"></i>
         </nav>
-        <div class="header-text">
-          <p>Web Developer</p>
-          <h1>
+
+        <div class="header-text" data-aos="fade-up" data-aos-duration="1000">
+          <p data-aos="fade-up" data-aos-delay="200" id="typing-text"><i class="fa-brands fa-web-awesome"></i>Web Developer</p>
+          <h1 data-aos="fade-up" data-aos-delay="400">
             Hi , I'm <span>Raman kumar</span><br />
             from India
           </h1>
         </div>
+
       </div>
     </div>
     <!--
@@ -42,10 +55,10 @@
     <div id="about">
       <div class="container">
         <div class="row">
-          <div class="about-col-1">
+          <div class="about-col-1" data-aos="fade-right" data-aos-duration="1000">
             <img src="images/IMG_5221.jpg" alt="" />
           </div>
-          <div class="about-col-2">
+          <div class="about-col-2" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
             <h1 class="sub-title">About Me</h1>
             <p>
               I'm Raman Kumar, a Web Developer skilled in HTML, CSS, JavaScript,
@@ -56,24 +69,56 @@
             </p>
 
             <div class="tab-title">
-              <p class="tab-links active-link" onclick="opentab('Skills')">
-                Skills
-              </p>
-              <p class="tab-links" onclick="opentab('Experience')">
+              <p class="tab-links active-link" onclick="opentab('Skills' , event)">Skills</p>
+              <p class="tab-links" onclick="opentab('Experience' , event)">
                 Experience
               </p>
-              <p class="tab-links" onclick="opentab('Education')">Education</p>
+              <p class="tab-links" onclick="opentab('Education',event)">Education</p>
             </div>
             <div class="tab-content active-tab" id="Skills">
-              <ul>
-                <li>
-                  <span>Web Developer</span><br />Designing Web/App interfaces
-                </li>
-                <li>
-                  <span>Javascript</span><br />Dynamic/interactive Websites
-                </li>
-                <li><span>JAVA</span><br /></li>
-              </ul>
+              <div class="skills-container">
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span class="skill-name">HTML/CSS</span>
+                    <span class="skill-percentage">90%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="90"></div>
+                  </div>
+                </div>
+                
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span class="skill-name">JavaScript</span>
+                    <span class="skill-percentage">85%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="85"></div>
+                  </div>
+                </div>
+                
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span class="skill-name">Java</span>
+                    <span class="skill-percentage">80%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="80"></div>
+                  </div>
+                </div>
+                
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span class="skill-name">WordPress</span>
+                    <span class="skill-percentage">85%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="85"></div>
+                  </div>
+                </div>
+                
+
+              </div>
             </div>
             <div class="tab-content" id="Experience">
               <ul>
@@ -102,27 +147,21 @@
 
     <div id="services">
       <div class="container">
-        <h1 class="sub-title">My Services</h1>
+        <h1 class="sub-title" data-aos="fade-up" data-aos-duration="1000">My Services</h1>
         <div class="services-list">
-          <div>
+          <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <i class="fa-solid fa-code"></i>
             <h2>Web Design</h2>
             <p>
-              Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-              Cupiditate illo quia sunt dolor esse suscipit delectus velit
-              aspernatur facilis unde vel eveniet assumenda, necessitatibus
-              voluptates accusamus impedit saepe sapiente perferendis?
+              A clean, responsive web design project focused on user experience and visual appeal. It includes smooth navigation, modern UI elements, mobile compatibility, and optimized performance to create engaging, accessible websites for various businesses and personal portfolios.
             </p>
             <a href="#">learn more</a>
           </div>
-          <div>
+          <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
             <i class="fa-solid fa-utensils"></i>
             <h2>Resturant Website</h2>
             <p>
-              Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-              Cupiditate illo quia sunt dolor esse suscipit delectus velit
-              aspernatur facilis unde vel eveniet assumenda, necessitatibus
-              voluptates accusamus impedit saepe sapiente perferendis?
+              A modern, responsive restaurant website featuring an elegant menu display, online reservations, customer reviews, and contact integration — designed to enhance user experience and showcase culinary excellence.
             </p>
             <a href="#">learn more</a>
           </div>
@@ -134,30 +173,30 @@
 
     <div id="portfolio">
       <div class="container">
-        <h1 class="sub-title">My Work</h1>
+        <h1 class="sub-title" data-aos="fade-up" data-aos-duration="1000">My Work</h1>
         <div class="work-list">
-          <div class="work">
+          <div class="work" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
             <img src="images/work-1.png" alt="" />
             <div class="layer">
               <h3>Social Media App</h3>
               <p>
                 A social media app allows users to connect, share content, chat, and interact through posts, likes, comments, and stories—fostering community and communication in a digital space.
               </p>
-              <a href=""><i class="fa-solid fa-link"></i></a>
-            </div>
+                          <a href=""><i class="fa-solid fa-link"></i></a>
           </div>
-          <div class="work">
-            <img src="images/work-2.png" alt="" />
+        </div>
+        <div class="work" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+          <img src="images/work-2.png" alt="" />
             <div class="layer">
               <h3>Spotify Clone</h3>
               <p>
                 A Spotify clone is a music streaming web or mobile app that allows users to browse, play, and manage songs or playlists online, mimicking Spotify’s interface and core features.
               </p>
-              <a href=""><i class="fa-solid fa-link"></i></a>
-            </div>
+                          <a href=""><i class="fa-solid fa-link"></i></a>
           </div>
-          <div class="work">
-            <img src="images/work-3.png" alt="" />
+        </div>
+        <div class="work" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+          <img src="images/work-3.png" alt="" />
             <div class="layer">
               <h3>Online shopping app</h3>
               <p>
@@ -167,7 +206,7 @@
             </div>
           </div>
         </div>
-        <a href="#" class="btn">See more</a>
+        <a href="#" class="btn" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="800">See more</a>
       </div>
     </div>
 
@@ -175,11 +214,11 @@
 <div id="contact">
   <div class="container">
     <div class="row">
-      <div class="contact-left">
-        <h1 class="sub-title">Conatct Me</h1>
-        <p><i class="fa-solid fa-paper-plane"></i>raman.kumar01191@gmail.com</p>
-        <p><i class="fa-solid fa-mobile"></i>7856846471</p>
-        <div class="social-icons">
+              <div class="contact-left" data-aos="fade-right" data-aos-duration="1000">
+          <h1 class="sub-title" data-aos="fade-up" data-aos-duration="1000">Contact Me</h1>
+          <p><i class="fa-solid fa-paper-plane"></i>raman.kumar01191@gmail.com</p>
+          <p><i class="fa-solid fa-mobile"></i>7856846471</p>
+          <div class="social-icons">
 
           <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook facebook"></i></a>
 
@@ -193,15 +232,43 @@
         <a href="Raman Kumar.pdf" download  class ="btn btn2">Download CV</a>
       </div>
       
-      <div class="contact-right">
+      <div class="contact-right" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
 
-          <form name="submit-to-google-sheet">
-            <input type="text" name="Name" placeholder="Your Name " required>
-            <input type="email" name="Email" placeholder="Your Email" required>
-            <textarea name="message" rows="6" placeholder="Your Message"></textarea>
-            <button type="submit" class="btn btn2">Submit</button>
+          <form name="submit-to-google-sheet" id="contact-form">
+            <div class="form-group">
+              <input type="text" name="Name" id="name" placeholder="Your Name" required>
+              <span class="error-message" id="name-error"></span>
+            </div>
+            
+            <div class="form-group">
+              <input type="email" name="Email" id="email" placeholder="Your Email" required>
+              <span class="error-message" id="email-error"></span>
+            </div>
+            
+            <div class="form-group">
+              <select name="Subject" id="subject" required>
+                <option value="">Select Subject</option>
+                <option value="Project Inquiry">Project Inquiry</option>
+                <option value="Job Opportunity">Job Opportunity</option>
+                <option value="Collaboration">Collaboration</option>
+                <option value="General Question">General Question</option>
+              </select>
+              <span class="error-message" id="subject-error"></span>
+            </div>
+            
+            <div class="form-group">
+              <textarea name="message" id="message" rows="6" placeholder="Your Message" required></textarea>
+              <span class="error-message" id="message-error"></span>
+            </div>
+            
+            <button type="submit" class="btn btn2" id="submit-btn">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loading" style="display: none;">
+                <i class="fa-solid fa-spinner fa-spin"></i> Sending...
+              </span>
+            </button>
           </form>
-          <span id="msg"></span>
+          <div id="msg" class="message-feedback"></div>
       </div>
 
     </div>
@@ -221,20 +288,115 @@
   const form = document.forms['submit-to-google-sheet']
   const msg = document.getElementById("msg")
 
+  // Form validation
+  function validateForm() {
+    let isValid = true;
+    const errors = {};
+
+    // Name validation
+    const name = document.getElementById('name').value.trim();
+    if (name.length < 2) {
+      errors.name = 'Name must be at least 2 characters long';
+      isValid = false;
+    }
+
+    // Email validation
+    const email = document.getElementById('email').value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      errors.email = 'Please enter a valid email address';
+      isValid = false;
+    }
+
+    // Subject validation
+    const subject = document.getElementById('subject').value;
+    if (!subject) {
+      errors.subject = 'Please select a subject';
+      isValid = false;
+    }
+
+    // Message validation
+    const message = document.getElementById('message').value.trim();
+    if (message.length < 10) {
+      errors.message = 'Message must be at least 10 characters long';
+      isValid = false;
+    }
+
+    // Display errors
+    Object.keys(errors).forEach(field => {
+      const errorElement = document.getElementById(`${field}-error`);
+      if (errorElement) {
+        errorElement.textContent = errors[field];
+      }
+    });
+
+    // Clear previous errors
+    Object.keys(errors).forEach(field => {
+      const errorElement = document.getElementById(`${field}-error`);
+      if (errorElement && !errors[field]) {
+        errorElement.textContent = '';
+      }
+    });
+
+    return isValid;
+  }
+
+  // Clear errors on input
+  document.querySelectorAll('form input, form textarea, form select').forEach(input => {
+    input.addEventListener('input', function() {
+      const fieldName = this.id;
+      const errorElement = document.getElementById(`${fieldName}-error`);
+      if (errorElement) {
+        errorElement.textContent = '';
+      }
+    });
+  });
+
   form.addEventListener('submit', e => {
     e.preventDefault()
+    
+    if (!validateForm()) {
+      return;
+    }
+
+    const submitBtn = document.getElementById('submit-btn');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnLoading = submitBtn.querySelector('.btn-loading');
+
+    // Show loading state
+    btnText.style.display = 'none';
+    btnLoading.style.display = 'flex';
+    submitBtn.disabled = true;
+
     fetch(scriptURL, { method: 'POST', body: new FormData(form)})
       .then(response => {
-        msg.innerHTML = "Message sent successfully"
+        msg.innerHTML = "✅ Message sent successfully! I'll get back to you soon."
+        msg.className = 'message-feedback success'
         setTimeout(function() {
-          msg.innerHTML = " "
-        },5000)
+          msg.innerHTML = ""
+          msg.className = 'message-feedback'
+        }, 5000)
         form.reset()
       })
-      .catch(error => console.error('Error!', error.message))
+      .catch(error => {
+        msg.innerHTML = "❌ Error sending message. Please try again."
+        msg.className = 'message-feedback error'
+        setTimeout(function() {
+          msg.innerHTML = ""
+          msg.className = 'message-feedback'
+        }, 5000)
+        console.error('Error!', error.message)
+      })
+      .finally(() => {
+        // Hide loading state
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+        submitBtn.disabled = false;
+      })
   })
 </script>
 
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
