@@ -382,6 +382,8 @@ nav ul li a:hover::after {
   transition: background 0.5s ease-in-out, transform 0.5s ease-in-out;
 }
 
+
+
 .services-list div i {
   font-size: 50px;
   margin-bottom: 30px;
@@ -733,20 +735,6 @@ nav .fa-solid{
   .copyright{
     font-size: 14px;
   }
-  
-  /* Mobile adjustments for new features */
-  .theme-toggle {
-    top: 15px;
-    right: 15px;
-    width: 45px;
-    height: 45px;
-  }
-  
-  .theme-toggle i {
-    font-size: 18px;
-  }
-
-
 }
 
 #msg {
